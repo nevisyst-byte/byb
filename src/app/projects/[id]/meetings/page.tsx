@@ -2,7 +2,9 @@ import { MeetingGenerator } from "@/components/features/meetings/MeetingGenerato
 import { Button } from "@/components/ui/button";
 import { Plus, History } from "lucide-react";
 
-export default function MeetingsPage() {
+export default async function ProjectMeetingsPage({ params }: { params: { id: string } }) {
+    // Dans une version plus avancée, on filtrerait les meetings par params.id
+
     return (
         <div className="flex flex-col gap-6 h-[calc(100vh-8rem)]">
             <div className="flex items-center justify-between shrink-0">

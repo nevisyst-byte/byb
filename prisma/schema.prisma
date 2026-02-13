@@ -1,0 +1,78 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  name        String
+  typology    String
+  location    String
+  status      String
+  progress    Int      @default(0)
+  budgetTotal Float
+  deliveryDate String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  budgetLines BudgetLine[]
+  meetings    Meeting[]
+  documents   Document[]
+  risks       Risk[]
+}
+
+model BudgetLine {
+  id            String   @id @default(uuid())
+  lot           String
+  provider      String?
+  initialAmount Float
+  amendments    Float    @default(0)
+  committed     Float    @default(0)
+  invoiced      Float    @default(0)
+  status        String   @default("Non démarré")
+  progress      Int      @default(0)
+  
+  projectId     String
+  project       Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Meeting {
+  id        String   @id @default(uuid())
+  date      String
+  title     String
+  type      String
+  content   String?  // Markdown content
+  
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Document {
+  id        String   @id @default(uuid())
+  name      String
+  type      String
+  size      String
+  url       String?
+  uploadDate String
+  
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Risk {
+  id          String   @id @default(uuid())
+  description String
+  impact      String   // "Faible", "Moyen", "Élevé"
+  probability String   // "Faible", "Moyenne", "Élevée"
+  status      String   @default("Actif") // "Actif", "Clôturé"
+  
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}

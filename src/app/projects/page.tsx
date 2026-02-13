@@ -2,42 +2,19 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Plus, MapPin, Calendar, ArrowRight } from "lucide-react";
-import Link from "next/link";
+import prisma from "@/lib/prisma";
 
-const projects = [
-    {
-        id: 1,
-        name: "Siège Social Alpha",
-        typology: "Tertiaire / IGH",
-        location: "Paris La Défense",
-        status: "Travaux",
-        progress: 32,
-        budget: "24.5M €",
-        delivery: "Oct 2026",
-    },
-    {
-        id: 2,
-        name: "Logistique Beta",
-        typology: "Industriel / ICPE",
-        location: "Lyon St-Exupéry",
-        status: "APD",
-        progress: 15,
-        budget: "12.8M €",
-        delivery: "Juin 2027",
-    },
-    {
-        id: 3,
-        name: "Campus Innovation",
-        typology: "ERP / Enseignement",
-        location: "Saclay",
-        status: "Esquisse",
-        progress: 5,
-        budget: "45.0M €",
-        delivery: "Sept 2028",
-    },
-];
+// Formatage monétaire
+const formatCurrency = (value: number) => {
+    return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(value);
+};
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+    // Récupération des projets depuis la DB
+    const projects = await prisma.project.findMany({
+        orderBy: { createdAt: 'desc' }
+    });
+
     return (
         <div className="flex flex-col gap-6">
             <div className="flex items-center justify-between">
@@ -78,7 +55,7 @@ export default function ProjectsPage() {
                             <div className="flex justify-between text-sm">
                                 <span className="text-zinc-500">Livraison</span>
                                 <span className="font-medium flex items-center gap-1">
-                                    <Calendar className="h-3 w-3" /> {project.delivery}
+                                    <Calendar className="h-3 w-3" /> {project.deliveryDate}
                                 </span>
                             </div>
                             <div className="space-y-1">
@@ -92,7 +69,7 @@ export default function ProjectsPage() {
                             </div>
                             <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex justify-between items-center">
                                 <span className="text-xs text-zinc-500">Budget</span>
-                                <span className="text-sm font-bold">{project.budget}</span>
+                                <span className="text-sm font-bold">{formatCurrency(project.budgetTotal)}</span>
                             </div>
                         </CardContent>
                     </Card>

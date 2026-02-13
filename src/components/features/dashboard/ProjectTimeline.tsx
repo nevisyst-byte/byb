@@ -5,11 +5,15 @@ const phases = [
     { name: "Esquisse", status: "completed", date: "Jan - Fév" },
     { name: "Avant-Projet", status: "completed", date: "Mar - Mai" },
     { name: "Consultation", status: "completed", date: "Juin" },
-    { name: "Travaux", status: "current", progress: 35, date: "Juil - Déc" },
+    { name: "Travaux", status: "current", date: "Juil - Déc" },
     { name: "Livraison", status: "upcoming", date: "Jan 2026" },
 ];
 
-export function ProjectTimeline() {
+interface ProjectTimelineProps {
+    currentProgress: number;
+}
+
+export function ProjectTimeline({ currentProgress }: ProjectTimelineProps) {
     return (
         <Card className="col-span-3">
             <CardHeader>
@@ -52,9 +56,9 @@ export function ProjectTimeline() {
                 <div className="mt-8 rounded-lg bg-blue-50/50 p-4 border border-blue-100 dark:bg-blue-900/10 dark:border-blue-900/30">
                     <h4 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-2">Phase en cours : TRAVAUX</h4>
                     <div className="w-full bg-zinc-200 rounded-full h-2.5 dark:bg-zinc-700">
-                        <div className="bg-blue-600 h-2.5 rounded-full" style={{ width: "35%" }}></div>
+                        <div className="bg-blue-600 h-2.5 rounded-full" style={{ width: `${currentProgress}%` }}></div>
                     </div>
-                    <p className="text-xs text-blue-700 dark:text-blue-300 mt-2">Avancement physique : 35% - Prochain jalon : "Hors d'eau" (15/09)</p>
+                    <p className="text-xs text-blue-700 dark:text-blue-300 mt-2">Avancement physique : {currentProgress}% - Prochain jalon : "Hors d'eau" (15/09)</p>
                 </div>
             </CardContent>
         </Card>
